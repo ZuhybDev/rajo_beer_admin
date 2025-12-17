@@ -14,5 +14,5 @@ export function DroughtLegend() {
         <span>High Risk</span>
       </div>
     </div>
-  )
+  );
 }

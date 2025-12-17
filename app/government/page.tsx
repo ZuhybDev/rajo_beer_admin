@@ -205,16 +205,41 @@ export default function GovernmentDashboard() {
           {/* change into sidebar */}
           <Tabs defaultValue="overview" className="space-y-6">
             <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="projects">NGO Projects</TabsTrigger>
-              <TabsTrigger value="donations">Donations</TabsTrigger>
-              <TabsTrigger value="alerts">Alerts</TabsTrigger>
-              <TabsTrigger value="plant">Plant</TabsTrigger>
+              <TabsTrigger
+                value="overview"
+                className="text-xs sm:text-sm lg:text-base"
+              >
+                Overview
+              </TabsTrigger>
+              <TabsTrigger
+                className="text-xs sm:text-sm lg:text-base"
+                value="projects"
+              >
+                NGO Projects
+              </TabsTrigger>
+              <TabsTrigger
+                className="text-xs sm:text-sm lg:text-base"
+                value="donations"
+              >
+                Donations
+              </TabsTrigger>
+              <TabsTrigger
+                className="text-xs sm:text-sm lg:text-base"
+                value="alerts"
+              >
+                Alerts
+              </TabsTrigger>
+              <TabsTrigger
+                className="text-xs sm:text-sm lg:text-base"
+                value="plant"
+              >
+                Plant
+              </TabsTrigger>
             </TabsList>
 
             {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2 ">
                 <div>
                   <h2 className="text-2xl font-bold">Regional Overview</h2>
                   <p className="text-muted-foreground">
@@ -301,133 +326,116 @@ export default function GovernmentDashboard() {
             </TabsContent>
 
             {/* NGO Projects Tab */}
-            <TabsContent value="projects" className="space-y-6">
-              <div>
-                <h2 className="text-2xl font-bold">NGO Project Approvals</h2>
-                <p className="text-muted-foreground">
-                  Review and manage NGO projects
-                </p>
+            <TabsContent
+              value="projects"
+              className="h-full flex flex-col space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg md:text-2xl font-bold tracking-tight">
+                    NGO Project Approvals
+                  </h2>
+                  <p className="text-xs md:text-sm text-muted-foreground">
+                    Review and manage NGO projects
+                  </p>
+                </div>
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-4">
-                <Card className="bg-drought-low/10 border-drought-low/30">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle className="w-8 h-8 text-drought-low" />
-                      <div>
-                        <p className="text-2xl font-bold">28</p>
-                        <p className="text-sm text-muted-foreground">
-                          Approved
-                        </p>
-                      </div>
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
+                <Card className="min-w-[140px] flex-1 bg-drought-low/10 border-drought-low/30">
+                  <CardContent className="p-4 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-2xl font-bold">28</p>
+                      <p className="text-[10px] md:text-xs text-muted-foreground font-medium uppercase">
+                        Approved
+                      </p>
                     </div>
+                    <CheckCircle className="h-6 w-6 text-drought-low" />
                   </CardContent>
                 </Card>
-                <Card className="bg-drought-medium/10 border-drought-medium/30">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-8 h-8 text-drought-medium" />
-                      <div>
-                        <p className="text-2xl font-bold">2</p>
-                        <p className="text-sm text-muted-foreground">Pending</p>
-                      </div>
+
+                <Card className="min-w-[140px] flex-1 bg-drought-medium/10 border-drought-medium/30">
+                  <CardContent className="p-4 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-2xl font-bold">2</p>
+                      <p className="text-[10px] md:text-xs text-muted-foreground font-medium uppercase">
+                        Pending
+                      </p>
                     </div>
+                    <Clock className="h-6 w-6 text-drought-medium" />
                   </CardContent>
                 </Card>
-                <Card className="bg-drought-high/10 border-drought-high/30">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3">
-                      <XCircle className="w-8 h-8 text-drought-high" />
-                      <div>
-                        <p className="text-2xl font-bold">5</p>
-                        <p className="text-sm text-muted-foreground">
-                          Rejected
-                        </p>
-                      </div>
+
+                <Card className="min-w-[140px] flex-1 bg-drought-high/10 border-drought-high/30">
+                  <CardContent className="p-4 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-2xl font-bold">5</p>
+                      <p className="text-[10px] md:text-xs text-muted-foreground font-medium uppercase">
+                        Rejected
+                      </p>
                     </div>
+                    <XCircle className="h-6 w-6 text-drought-high" />
                   </CardContent>
                 </Card>
               </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">
+              <Card className="flex-1 overflow-hidden flex flex-col min-h-0">
+                <CardHeader className="py-3 px-4 border-b">
+                  <CardTitle className="text-base md:text-lg">
                     Project Applications
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b border-border">
-                          <th className="text-left py-3 font-medium">NGO</th>
-                          <th className="text-left py-3 font-medium">
-                            Project
-                          </th>
-                          <th className="text-left py-3 font-medium">Region</th>
-                          <th className="text-left py-3 font-medium">Budget</th>
-                          <th className="text-left py-3 font-medium">
-                            Submitted
-                          </th>
-                          <th className="text-left py-3 font-medium">Status</th>
-                          {/* <th className="text-right py-3 font-medium">
-                            Actions
-                          </th> */}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {ngoProjects.map((project) => (
-                          <tr
-                            key={project.id}
-                            className="border-b border-border"
+                <CardContent className="p-0 overflow-auto flex-1">
+                  <table className="w-full text-sm text-left min-w-[600px]">
+                    <thead className="text-muted-foreground bg-muted/50 sticky top-0 z-10">
+                      <tr>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          NGO
+                        </th>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          Project
+                        </th>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          Region
+                        </th>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          Budget
+                        </th>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          Submitted
+                        </th>
+                        <th className="p-3 font-medium whitespace-nowrap">
+                          Status
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {ngoProjects.map((project) => (
+                        <tr
+                          key={project.id}
+                          className="hover:bg-muted/50 transition-colors"
+                        >
+                          <td className="p-3 font-medium">{project.ngo}</td>
+                          <td
+                            className="p-3 max-w-[150px] truncate"
+                            title={project.project}
                           >
-                            <td className="py-3 font-medium">{project.ngo}</td>
-                            <td className="py-3">{project.project}</td>
-                            <td className="py-3 text-muted-foreground">
-                              {project.region}
-                            </td>
-                            <td className="py-3">{project.budget}</td>
-                            <td className="py-3 text-muted-foreground">
-                              {project.submittedDate}
-                            </td>
-                            <td className="py-3">
-                              {getStatusBadge(project.status)}
-                            </td>
-                            {/* <td className="py-3 text-right">
-                              {project.status === "pending" ? (
-                                <div className="flex gap-2 justify-end">
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="h-7 text-drought-low border-drought-low hover:bg-drought-low/10 bg-transparent"
-                                  >
-                                    <CheckCircle className="w-3 h-3 mr-1" />
-                                    Approve
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="h-7 text-drought-high border-drought-high hover:bg-drought-high/10 bg-transparent"
-                                  >
-                                    <XCircle className="w-3 h-3 mr-1" />
-                                    Reject
-                                  </Button>
-                                </div>
-                              ) : (
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-7"
-                                >
-                                  View
-                                </Button>
-                              )}
-                            </td> */}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                            {project.project}
+                          </td>
+                          <td className="p-3 text-muted-foreground">
+                            {project.region}
+                          </td>
+                          <td className="p-3">{project.budget}</td>
+                          <td className="p-3 text-muted-foreground">
+                            {project.submittedDate}
+                          </td>
+                          <td className="p-3">
+                            {getStatusBadge(project.status)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </CardContent>
               </Card>
             </TabsContent>

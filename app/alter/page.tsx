@@ -60,7 +60,7 @@ export default function AlertsPage() {
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-full  min-h-[calc(100vh-64px)] border-r bg-background">
+        <aside className="w-64 min-h-[calc(100vh-64px)] border-r bg-background">
           <Sidebar role="government" />
         </aside>
 

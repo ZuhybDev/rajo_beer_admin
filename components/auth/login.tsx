@@ -1,15 +1,21 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Building2, Users, Loader2, AlertCircle } from "lucide-react"
+import type React from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Building2, Users, Loader2, AlertCircle } from "lucide-react";
 
-type UserRole = "government" | "ngo" | null
+type UserRole = "government" | "ngo" | null;
 
 // Fake user database
 const FAKE_USERS = [
@@ -37,51 +43,56 @@ const FAKE_USERS = [
     role: "ngo" as const,
     name: "NGO Coordinator",
   },
-]
+];
 
 export function LoginForm() {
-  const router = useRouter()
-  const [selectedRole, setSelectedRole] = useState<UserRole>(null)
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter();
+  const [selectedRole, setSelectedRole] = useState<UserRole>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setIsLoading(true)
+    e.preventDefault();
+    setError("");
+    setIsLoading(true);
 
     // Simulate API call delay
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
     // Find user with matching credentials and role
     const user = FAKE_USERS.find(
-      (u) => 
-        u.email.toLowerCase() === email.toLowerCase() && 
-        u.password === password && 
+      (u) =>
+        u.email.toLowerCase() === email.toLowerCase() &&
+        u.password === password &&
         u.role === selectedRole
-    )
+    );
 
     if (user) {
       // Store user info (for demo purposes - use proper auth in production)
-      localStorage.setItem("user", JSON.stringify({
-        email: user.email,
-        name: user.name,
-        role: user.role,
-      }))
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          email: user.email,
+          name: user.name,
+          role: user.role,
+        })
+      );
 
       // Navigate based on role
       if (user.role === "government") {
-        router.push("/government")
+        router.push("/government");
       } else if (user.role === "ngo") {
-        router.push("/ngo")
+        router.push("/ngo");
       }
     } else {
-      setError("Invalid email, password, or organization type. Please try again.")
-      setIsLoading(false)
+      setError(
+        "Invalid email, password, or organization type. Please try again."
+      );
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <Card className="w-full max-w-md shadow-lg">
@@ -104,13 +115,15 @@ export function LoginForm() {
 
         {/* Role Selection */}
         <div className="space-y-3">
-          <Label className="text-sm font-medium">Select Your Organization Type</Label>
+          <Label className="text-sm font-medium">
+            Select Your Organization Type
+          </Label>
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => {
-                setSelectedRole("government")
-                setError("")
+                setSelectedRole("government");
+                setError("");
               }}
               className={`
                 flex flex-col items-center justify-center p-4 rounded-lg border-2 transition-all
@@ -127,8 +140,8 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => {
-                setSelectedRole("ngo")
-                setError("")
+                setSelectedRole("ngo");
+                setError("");
               }}
               className={`
                 flex flex-col items-center justify-center p-4 rounded-lg border-2 transition-all
@@ -157,8 +170,8 @@ export function LoginForm() {
               placeholder="name@organization.gov"
               value={email}
               onChange={(e) => {
-                setEmail(e.target.value)
-                setError("")
+                setEmail(e.target.value);
+                setError("");
               }}
               required
               disabled={isLoading}
@@ -184,8 +197,8 @@ export function LoginForm() {
               placeholder="Enter your password"
               value={password}
               onChange={(e) => {
-                setPassword(e.target.value)
-                setError("")
+                setPassword(e.target.value);
+                setError("");
               }}
               required
               disabled={isLoading}
@@ -193,9 +206,9 @@ export function LoginForm() {
             />
           </div>
 
-          <Button 
-            type="submit" 
-            className="w-full h-11 font-medium" 
+          <Button
+            type="submit"
+            className="w-full h-11 font-medium"
             disabled={!selectedRole || isLoading}
           >
             {isLoading ? (
@@ -220,9 +233,9 @@ export function LoginForm() {
         </div>
 
         {/* Google Sign In */}
-        <Button 
-          variant="outline" 
-          className="w-full h-11 bg-transparent" 
+        <Button
+          variant="outline"
+          className="w-full h-11 bg-transparent"
           type="button"
           disabled={isLoading}
         >
@@ -252,5 +265,5 @@ export function LoginForm() {
         </div> */}
       </CardContent>
     </Card>
-  )
+  );
 }

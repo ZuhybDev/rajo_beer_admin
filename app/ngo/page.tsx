@@ -159,12 +159,12 @@ export default function NGODashboard() {
         title={role === "government" ? "Government Dashboard" : "NGO Dashboard"}
       />
 
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
-        <aside className="w-64 min-h-[calc(100vh-64px)] border-r bg-background">
+        <aside className="w-full lg:w-64 min-h-[calc(100vh-64px)] lg:border-r bg-background">
           <Sidebar role={role} />
         </aside>
-        <main className="flex-1 px-[15] py-6">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <StatCard
               title="Active Projects"
@@ -213,7 +213,6 @@ export default function NGODashboard() {
                     Track and manage relief projects
                   </p>
                 </div>
-                
               </div>
 
               <div className="space-y-4">
@@ -284,7 +283,11 @@ export default function NGODashboard() {
                               />
                             </div>
                           </div>
-                          <Button variant="outline" size="sm" className="hover:text-white">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="hover:text-white"
+                          >
                             View Details
                           </Button>
                         </div>
@@ -691,7 +694,6 @@ export default function NGODashboard() {
                     type: "Seedlings",
                     status: "in-progress",
                   },
-                 
                 ].map((plant, i) => (
                   <Card key={i}>
                     <CardContent className="pt-6">

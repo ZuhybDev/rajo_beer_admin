@@ -1,0 +1,14 @@
+node_modules
+.env
+.next
+dist
+.DS_Store
+.vscode
+/build
+*.log
+.idea
+
+# Ignore generated files
+*.pyc   
+__pycache__/
+*.class

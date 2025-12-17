@@ -16,12 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
-import {
-  Plus,
-  AlertTriangle,
-  Eye,
-  Trash2,
-} from "lucide-react";
+import { Plus, AlertTriangle, Eye, Trash2 } from "lucide-react";
 
 const alertsData = [
   {
@@ -65,12 +60,12 @@ export default function AlertsPage() {
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-64 min-h-[calc(100vh-64px)] border-r bg-background">
+        <aside className="w-full  min-h-[calc(100vh-64px)] border-r bg-background">
           <Sidebar role="government" />
         </aside>
 
         {/* Main */}
-        <main className="flex-1 px-6 py-6">
+        <main className="flex-1  px-6 py-6 w-full">
           {/* Page Header */}
           <div className="mb-6 flex items-center justify-between">
             <div>
@@ -145,9 +140,7 @@ export default function AlertsPage() {
                     <TableCell>
                       <Badge
                         variant={
-                          alert.status === "Active"
-                            ? "default"
-                            : "outline"
+                          alert.status === "Active" ? "default" : "outline"
                         }
                       >
                         {alert.status}

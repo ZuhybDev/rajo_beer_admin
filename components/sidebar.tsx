@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   Menu,
   Home,
@@ -13,14 +13,14 @@ import {
   Contact2Icon,
   HeartHandshake,
   AlertCircleIcon,
-  File
-} from "lucide-react"
+  File,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { useRouter } from "next/navigation";
-type Role = "government" | "ngo"
+type Role = "government" | "ngo";
 
-const MENU_BY_ROLE: Record<Role, any[]> = {
+export const MENU_BY_ROLE: Record<Role, any[]> = {
   government: [
     { icon: Home, label: "Dashboard", href: "/government" },
     { icon: TreePalmIcon, label: "Plants", href: "/trees-gov" },
@@ -37,41 +37,40 @@ const MENU_BY_ROLE: Record<Role, any[]> = {
     { icon: File, label: "Projects", href: "/projects" },
     { icon: BarChart, label: "Reports", href: "/reports" },
   ],
-}
+};
 
 export function Sidebar({ role }: { role: Role }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false)
-  const menuItems = MENU_BY_ROLE[role]
+  const [isOpen, setIsOpen] = useState(false);
+  const menuItems = MENU_BY_ROLE[role];
   const handleLogout = () => {
-    router.push("/"); 
+    router.push("/");
   };
   const SidebarContent = () => (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col ">
       {/* Navigation */}
       <div className="flex-1 overflow-y-auto py-6 mt-12">
         <nav className="grid px-4 text-sm font-medium">
-        {menuItems.map((item, index) => {
-  const isActive = pathname === item.href;
-  
-  return (
-    <Button
-      key={index}
-      variant="ghost"
-      className={`justify-start gap-3 px-3 py-6 mb-1 
+          {menuItems.map((item, index) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Button
+                key={index}
+                variant="ghost"
+                className={`justify-start gap-3 px-3 py-6 mb-1 
         hover:bg-[#2B7C3A] hover:text-white
         ${isActive ? "bg-[#2B7C3A] text-white" : ""}`}
-      asChild
-    >
-      <a href={item.href}>
-        <item.icon className="h-5 w-5" />
-        {item.label}
-      </a>
-    </Button>
-  );
-})}
-
+                asChild
+              >
+                <a href={item.href}>
+                  <item.icon className="h-5 w-5" />
+                  {item.label}
+                </a>
+              </Button>
+            );
+          })}
         </nav>
       </div>
 
@@ -87,7 +86,7 @@ export function Sidebar({ role }: { role: Role }) {
         </Button>
       </div>
     </div>
-  )
+  );
 
   return (
     <>
@@ -102,7 +101,7 @@ export function Sidebar({ role }: { role: Role }) {
             <Menu className="h-6 w-6" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="p-0 w-64">
+        <SheetContent side="left" className="p-0 w-64 ">
           <SidebarContent />
         </SheetContent>
       </Sheet>
@@ -112,5 +111,5 @@ export function Sidebar({ role }: { role: Role }) {
         <SidebarContent />
       </aside>
     </>
-  )
+  );
 }

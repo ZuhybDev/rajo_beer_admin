@@ -103,7 +103,6 @@ const regionData = [
   { region: "Sool", risk: 55, projects: 3, trees: 7000 },
 ];
 
-
 export default function GovernmentDashboard() {
   const [alertMessage, setAlertMessage] = useState("");
   const [alertRegions, setAlertRegions] = useState<string[]>([]);
@@ -161,7 +160,7 @@ export default function GovernmentDashboard() {
       />
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-64 min-h-[calc(100vh-64px)] border-r bg-background">
+        <aside className="w-64 hidden md:block lg:block min-h-[calc(100vh-64px)] border-r bg-background">
           <Sidebar role={role} />
         </aside>
 
@@ -213,79 +212,93 @@ export default function GovernmentDashboard() {
               <TabsTrigger value="plant">Plant</TabsTrigger>
             </TabsList>
 
-       {/* Overview Tab */}
-<TabsContent value="overview" className="space-y-6">
-  <div className="flex items-center justify-between">
-    <div>
-      <h2 className="text-2xl font-bold">Regional Overview</h2>
-      <p className="text-muted-foreground">
-        Drought risk heatmap and tree statistics
-      </p>
-    </div>
-    <DroughtLegend />
-  </div>
+            {/* Overview Tab */}
+            <TabsContent value="overview" className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold">Regional Overview</h2>
+                  <p className="text-muted-foreground">
+                    Drought risk heatmap and tree statistics
+                  </p>
+                </div>
+                <DroughtLegend />
+              </div>
 
-  <Card>
-    <CardHeader>
-      <CardTitle className="text-lg">Region Statistics</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-        <thead>
-  <tr className="border-b border-border">
-    <th className="text-left py-3 font-medium">Region</th>
-    <th className="text-left py-3 font-medium">Trees</th>
-    <th className="text-left py-3 font-medium">Risk Level</th>
-    <th className="text-left py-3 font-medium">Active Projects</th>
-    <th className="text-right py-3 font-medium">Status</th>
-  </tr>
-</thead>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Region Statistics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-border">
+                          <th className="text-left py-3 font-medium">Region</th>
+                          <th className="text-left py-3 font-medium">Trees</th>
+                          <th className="text-left py-3 font-medium">
+                            Risk Level
+                          </th>
+                          <th className="text-left py-3 font-medium">
+                            Active Projects
+                          </th>
+                          <th className="text-right py-3 font-medium">
+                            Status
+                          </th>
+                        </tr>
+                      </thead>
 
-<tbody>
-  {regionData.map((region) => (
-    <tr key={region.region} className="border-b border-border">
-      <td className="py-3 font-medium">{region.region}</td>
-      <td className="py-3 text-muted-foreground">
-        {region.trees.toLocaleString()}
-      </td>
-      <td className="py-3">
-        <div className="flex items-center gap-2">
-          <div
-            className={`w-2 h-2 rounded-full ${
-              region.risk >= 70
-                ? "bg-drought-high"
-                : region.risk >= 40
-                ? "bg-drought-medium"
-                : "bg-drought-low"
-            }`}
-          />
-          <span>{region.risk}%</span>
-        </div>
-      </td>
-      <td className="py-3">{region.projects}</td>
-      <td className="py-3 text-right">
-        <Badge
-          variant={
-            region.risk >= 70
-              ? "destructive"
-              : region.risk >= 40
-              ? "default"
-              : "secondary"
-          }
-        >
-          {region.risk >= 70 ? "Critical" : region.risk >= 40 ? "Warning" : "Normal"}
-        </Badge>
-      </td>
-    </tr>
-  ))}
-</tbody>
-
-        </table>
-      </div>
-    </CardContent>
-  </Card>
-</TabsContent>
+                      <tbody>
+                        {regionData.map((region) => (
+                          <tr
+                            key={region.region}
+                            className="border-b border-border"
+                          >
+                            <td className="py-3 font-medium">
+                              {region.region}
+                            </td>
+                            <td className="py-3 text-muted-foreground">
+                              {region.trees.toLocaleString()}
+                            </td>
+                            <td className="py-3">
+                              <div className="flex items-center gap-2">
+                                <div
+                                  className={`w-2 h-2 rounded-full ${
+                                    region.risk >= 70
+                                      ? "bg-drought-high"
+                                      : region.risk >= 40
+                                      ? "bg-drought-medium"
+                                      : "bg-drought-low"
+                                  }`}
+                                />
+                                <span>{region.risk}%</span>
+                              </div>
+                            </td>
+                            <td className="py-3">{region.projects}</td>
+                            <td className="py-3 text-right">
+                              <Badge
+                                variant={
+                                  region.risk >= 70
+                                    ? "destructive"
+                                    : region.risk >= 40
+                                    ? "default"
+                                    : "secondary"
+                                }
+                              >
+                                {region.risk >= 70
+                                  ? "Critical"
+                                  : region.risk >= 40
+                                  ? "Warning"
+                                  : "Normal"}
+                              </Badge>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
             {/* NGO Projects Tab */}
             <TabsContent value="projects" className="space-y-6">
@@ -785,7 +798,6 @@ export default function GovernmentDashboard() {
                     type: "Seedlings",
                     status: "in-progress",
                   },
-                
                 ].map((plant, i) => (
                   <Card key={i}>
                     <CardContent className="pt-6">
